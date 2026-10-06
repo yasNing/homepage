@@ -95,6 +95,11 @@
     @media (min-width: 768px) {
         section.resume-section { min-height: auto; }
     }
+
+    /* 大屏（如 27 寸）：内容区加宽，减小两侧空白；14 寸不受影响 */
+    @media (min-width: 1600px) {
+        section.resume-section { max-width: max(960px, 70%); }
+    }
 </style>
 
   </head>
