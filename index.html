@@ -42,6 +42,33 @@
         border-radius: 8px;
     }
 
+    .toggle-button {
+        background-color: #f0f0f0;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 8px 16px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .toggle-button:hover {
+        background-color: #e0e0e0;
+    }
+
+    #btn-icon {
+        margin-left: 5px;
+        display: inline-block;
+        transition: transform 0.3s ease;
+    }
+
+    .toggle-button.expanded #btn-icon {
+        transform: rotate(180deg);
+    }
+
     /* 分类按钮样式 */
     .category-buttons {
         margin-bottom: 20px;
@@ -219,7 +246,25 @@
                 [Aug 2026] We released <a href="https://arxiv.org/pdf/2608.15265">VibeWorlding</a>, a framework for benchmarking and training <a href="https://github.com/usail-hkust/VibeWorlding-Gym">multimodal agents</a> to construct 3D open worlds end-to-end.<br>
                 [Aug 2026] One paper was accepted to <a href="https://2026.emnlp.org/">EMNLP 2026</a> as a <span style="font-weight: bold;">Main Conference</span> paper, about <a href="https://arxiv.org/pdf/2505.11827">efficient LLM reasoning via multi-turn reinforcement learning</a>.<br>
                 [Jun 2026] Honored to receive the <span style="font-weight: bold;">Rising Star Award</span> from HKUST(GZ) AI Thrust, 2026.<br>
+                <span id="collapsible-news" hidden>
+                  [May 2026] Three papers were accepted to <a href="https://icml.cc/Conferences/2026">ICML 2026</a> and <a href="https://kdd2026.kdd.org/">KDD 2026</a>, leveraging agentic RL to build <a href="https://arxiv.org/pdf/2602.04284">efficient agents</a>, <a href="https://arxiv.org/pdf/2509.21842">travel planning</a> and <a href="https://yasning.github.io/homepage/">data science</a> agent.<br>
+                  [Feb 2026] Pleasure to release <a href="https://arxiv.org/pdf/2602.04284">Agent-Omit</a>, a unified agentic RL framework for buidling efficient LLM agent, capable of adaptively omit thought and observation in multi-turn reasoning process.<br>
+                  [Jan 2026] One paper was accepted to <a href="https://www.arxiv.org/pdf/2505.17572">ICLR 2026</a>, about understanding the spatiotemporal reasoning capability in LLMs. Congrates to my co-author!<br>
+                  [Sep 2025] Pleasure to release <a href="https://arxiv.org/pdf/2509.21842">DeepTravel</a>, an end-to-end agentic reinforcement learning framework for building autonomous travel agent!!<br>
+                  [Jul 2025] Two papers were accepted to <a href="https://yasning.github.io/homepage/">ECML-PKDD</a> and <a href="https://yasning.github.io/homepage/">ECAI</a>, about <a href="https://arxiv.org/pdf/2306.10351">Federated Graph Learning</a> and <a href="https://yasning.github.io/homepage/">Federated Fine-tuning</a>! Congrates to my co-author!<br>
+                  [May 2025] Thrilled to release <a href="https://arxiv.org/pdf/2505.11827">Long⊗Short</a>, an efficient reasoning framework that enables two LLMs to collaboratively solve the problem. Feel free to use our released <a href="https://huggingface.co/datasets/yasNing/OpenMath-ThoughtChunk1.8K">OpenMath-ThoughtChunk1.8K</a> on Hugging Face for thought-level reasoning analysis!!<br>
+                  [May 2025] <a href="https://arxiv.org/pdf/2503.04768">DiMA</a> is accepted to <a href="https://kdd2025.kdd.org/">KDD 2025</a>!!<br>
+                  [April 2025] Pleasure to give a talk about LLM-based UrbanKG Construction in <a href="https://www.gsc.org.cn/gsc/xueshuDetail.html?id=54&contentId=2027">The Geographical Society of China 2025 Academic Annual Meeting</a> at Zhejiang University!!<br>
+                  [Feb 2025] Thrilled to release <a href="https://arxiv.org/pdf/2503.04768">DiMA</a>, an LLM-powered ride-hailing assistant deployed on DiDi Chuxing. Thanks for the guidance and support from L Lab!!<br>
+                  [Sep 2024] <a href="https://neurips.cc/virtual/2024/poster/95400">UrbanKGent</a> is accepted to <a href="https://neurips.cc/Conferences/2024">NeurIPS 2024</a>!<br>
+                  [Dec 2023] Pleasure to join <a href="https://en.wikipedia.org/wiki/DiDi">DiDi Chuxing</a> as a research intern, collaborating with the L Lab on the LLM pre-training, post-training and LLM-based ride-hailing assistant deployment.<br>
+                  [Sep 2023] <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/c4a30a4dd840cfeff30ba4d2661ff097-Abstract-Datasets_and_Benchmarks.html">UUKG</a> is accepted to <a href="https://neurips.cc/Conferences/2023">NeurIPS 2023</a>!<br>
+                  [Aug 2022] Pleasure to start the summer internship at the <a href="https://www.fytri.cn/">Guangzhou HKUST FYTRI</a>, collaborating with <a href="https://www.linkedin.com/company/cloudintelligencegroup/">Alibaba Cloud Intelligence Group</a> on the projected related to urban knowledge graph.<br>
+                </span>
             </p>
+            <button type="button" id="toggle-btn" class="toggle-button" aria-controls="collapsible-news" aria-expanded="false">
+              Past News <span id="btn-icon" aria-hidden="true">▼</span>
+            </button>
           </div>
         </div>
 </section>
@@ -607,6 +652,16 @@
 
 <!-- Custom scripts for this template -->
 <script src="js/resume.min.js"></script>
+
+<script>
+    const newsButton = document.getElementById('toggle-btn');
+    const pastNews = document.getElementById('collapsible-news');
+    newsButton.addEventListener('click', () => {
+        pastNews.hidden = !pastNews.hidden;
+        newsButton.setAttribute('aria-expanded', String(!pastNews.hidden));
+        newsButton.classList.toggle('expanded', !pastNews.hidden);
+    });
+</script>
 
 <!-- Custom JavaScript for research projects categorization -->
 <script>
